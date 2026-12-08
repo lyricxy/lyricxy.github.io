@@ -3,264 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download — LYRICX</title>
-<meta name="description" content="Choose your dimension and download LYRICX 1.1.0 for Windows, macOS, Linux and Android, or the desktop Spotify Visualizer edition.">
-<meta name="application-name" content="LYRICX">
-<meta name="apple-mobile-web-app-title" content="LYRICX">
-<meta property="og:site_name" content="LYRICX">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Download — LYRICX">
-<meta property="og:description" content="Direct GitHub Release installers for LYRICX and LYRICX Visualizer, plus official OS portals.">
-<meta property="og:url" content="https://lyricxy.github.io/download.html">
-<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
-<link rel="canonical" href="https://lyricxy.github.io/download.html">
+<title>Download LYRICX v1.3.0 — Windows, macOS, Linux & Android APKs</title>
+<meta name="description" content="Download verified installers and Android v1.3.0 Build 6 APKs for LYRICX Flagship Core and LYRICX Visualizer Companion.">
+<meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="alternate icon" href="favicon.png" type="image/png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "LYRICX",
-  "url": "https://lyricxy.github.io/"
-}
-</script>
-<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain-veil" aria-hidden="true"></div>
-<div class="crt-scan-veil" aria-hidden="true"></div>
-<div class="crt-vignette" aria-hidden="true"></div>
+<canvas id="retroBg" aria-hidden="true"></canvas>
+<div class="crt-grid-bg" aria-hidden="true"></div>
+<div class="crt-scanlines" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX // CRT</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
-      <a href="music.html">MUSIC</a>
-      <a href="about.html">ABOUT</a>
-      <a href="download.html" class="active" aria-current="page">DOWNLOAD</a>
+      <a href="music.html">TAPE DECK</a>
+      <a href="about.html">20 ENGINES</a>
+      <a href="download.html" class="active">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn" id="soundBtn" aria-label="Turn ambient sound on" title="Turn ambient sound on" aria-pressed="false">
-        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle analog synth pad" title="Analog synth pad">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       </button>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-hairline primary btn-sm">GET APP ▶</a>
-      <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="#android" class="btn btn-primary btn-sm hud-cta-desktop">ANDROID APK</a>
+      <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">HOME // OVERVIEW</a>
+    <a href="music.html">TAPE DECK // LIVE STUDIO</a>
+    <a href="about.html">20 ENGINES &amp; TECH</a>
+    <a href="download.html">DOWNLOAD v1.3.0 BUILDS</a>
+  </div>
 </header>
+
+<div class="ticker-bar" aria-hidden="true">
+  <div class="ticker-track">
+    <span>◆ DIRECT RELEASE BINARIES // v1.3.0 &amp; v1.3.0-visualizer</span>
+    <span>◆ ANDROID BUILD 6 FIXED APK (ZERO BLACK SCREEN / ZERO RECOVERY CRASH)</span>
+    <span>◆ WINDOWS · MACOS ARM64/X64 · LINUX APPIMAGE/DEB</span>
+    <span>◆ DIRECT RELEASE BINARIES // v1.3.0 &amp; v1.3.0-visualizer</span>
+    <span>◆ ANDROID BUILD 6 FIXED APK (ZERO BLACK SCREEN / ZERO RECOVERY CRASH)</span>
+  </div>
+</div>
 
 <main id="top">
   <section class="page-hero">
-    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Sector 03 · Release Downloads</p>
-    <h1>GET <span class="accent-gold">LYRICX 1.1.0.</span></h1>
-    <p class="page-sub">Direct builds from GitHub Releases for Windows, macOS, Linux and Android, plus the standalone desktop Spotify Visualizer edition featuring all 19 visualizers including the new <strong>Retro CRT</strong> monitor.</p>
-    <div class="page-meta"><span>VERSION 1.1.0</span><span>NEW: RETRO CRT VISUALIZER</span><span>DESKTOP + ANDROID</span><span>AGPL-3.0</span></div>
+    <div class="wrap">
+      <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> VERIFIED BINARIES // v1.3.0</span>
+      <h1>DOWNLOAD <span class="chroma-text">LYRICX v1.3.0.</span></h1>
+      <p class="page-sub">Select Flagship Desktop, lightweight Spotify Companion, or Android v1.3.0 (Build 6) with safe Capacitor bridge, bundled lossless WAV demos, and pure #000000 OLED AOD.</p>
+      <div class="page-meta">
+        <span>TAG: v1.3.0</span>
+        <span>TAG: v1.3.0-visualizer</span>
+        <span>ANDROID VERSIONCODE 6</span>
+      </div>
+    </div>
   </section>
 
-  <!-- v1.1.0 UPDATE HIGHLIGHT -->
-  <section class="section crt-update-section">
-    <div class="crt-update-card reveal">
-      <div class="crt-update-banner">
-        <span class="crt-pill"><span class="crt-rec-dot" aria-hidden="true"></span> WHAT'S NEW IN v1.1.0</span>
-        <div class="crt-banner-meta">
-          <span>RETRO CRT (crt)</span>
-          <span>19 VISUALIZERS</span>
-          <span>ANDROID v1.1.0 (versionCode 3)</span>
-        </div>
-      </div>
-      <div class="crt-showcase-grid">
-        <div class="crt-bezel">
-          <img src="assets/crt-preview.png" alt="LYRICX v1.1.0 Retro CRT WebGL2 capture" style="border-radius:12px;width:100%;display:block">
-        </div>
-        <div class="crt-specs">
-          <div class="crt-spec-list">
-            <div class="crt-spec-item">
-              <strong>NEW BUILT-IN STYLE: RETRO CRT</strong>
-              <span>WebGL2 curved monitor glass, horizontal scanlines, RGB chromatic aberration, SMPTE timecode HUD (REC CH-04), dB meter, and kinetic word lock-in.</span>
-            </div>
-            <div class="crt-spec-item">
-              <strong>P31 GREEN · AMBER · RGB BROADCAST · THEME</strong>
-              <span>Switch phosphor palettes and optics directly from the bottom HUD quick bar or Settings panel in both LYRICX and LYRICX Visualizer.</span>
-            </div>
+  <section style="padding-top:10px;">
+    <div class="wrap">
+      <article class="dl-edition-block reveal" id="android">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px;">
+          <div>
+            <span class="card-tag">MOBILE // ANDROID 10–15 // BUILD 6 FIXED</span>
+            <h2 style="margin:0;font-family:var(--display);font-size:1.75rem;text-transform:uppercase;">Android APKs (v1.3.0)</h2>
+            <p style="margin:6px 0 0;color:var(--muted);">Includes safe sync/async Capacitor listener bridge fix (zero recovery crash), bundled lossless WAV demo tracks, Media3 lockscreen controls, and pure #000000 OLED AOD.</p>
           </div>
-          <div class="crt-cta-group">
-            <a href="#app" class="btn-hairline primary">DESKTOP &amp; ANDROID ↓</a>
-            <a href="#visualizer" class="btn-hairline cyan">SPOTIFY VISUALIZER ↓</a>
+          <span class="osd-pill">SIDE-BY-SIDE INSTALL SUPPORTED</span>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-plat">Android Full Edition (YTM + Offline + AOD)</div>
+          <div class="dl-file">LYRICX-1.3.0-android.apk</div>
+          <div class="dl-size">77.6 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-android.apk" class="btn btn-primary btn-sm">DOWNLOAD APK ↓</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-plat">Android Visualizer Companion (Spotify / System Sync)</div>
+          <div class="dl-file">LYRICX-VIS-1.3.0-android.apk</div>
+          <div class="dl-size">77.6 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-VIS-1.3.0-android.apk" class="btn btn-emerald btn-sm">DOWNLOAD COMPANION ↓</a>
+        </div>
+      </article>
+
+      <article class="dl-edition-block reveal" id="core">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px;">
+          <div>
+            <span class="card-tag">DESKTOP FLAGSHIP // v1.3.0</span>
+            <h2 style="margin:0;font-family:var(--display);font-size:1.75rem;text-transform:uppercase;">LYRICX Core (Electron Suite)</h2>
+            <p style="margin:6px 0 0;color:var(--muted);">Complete YouTube Music engine, synced catalog playback, EQ, offline caching, and all 20 GPU visualizers.</p>
           </div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener" class="btn btn-sm">RELEASE NOTES ↗</a>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- MAIN EDITION -->
-  <section class="section" id="app">
-    <div class="section-head reveal">
-      <p class="eyebrow">LYRICX · YouTube Music Edition</p>
-      <h2>INSTALL <span class="accent-gold">MAIN EDITION</span></h2>
-      <p>Direct downloads from the official v1.1.0 release. No mirrors, no fake installers.</p>
-    </div>
-
-    <div class="app-grid" id="appGrid">
-      <div class="app-card reveal" data-tilt data-os="windows">
-        <div class="app-card-top"><img src="assets/os/windows.svg" alt="Official Windows logo"><span class="app-badge">v1.1.0</span></div>
-        <h3>WINDOWS</h3>
-        <p>Windows 10 / 11 · 64-bit</p>
-        <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-Setup-1.1.0.exe" target="_blank" rel="noopener">DOWNLOAD .EXE</a>
-        <span class="app-file">NSIS installer · auto-updater fixed</span>
-      </div>
-
-      <div class="app-card reveal" data-tilt data-os="macos">
-        <div class="app-card-top"><img src="assets/os/apple.svg" alt="Official Apple logo"><span class="app-badge">v1.1.0</span></div>
-        <h3>macOS</h3>
-        <p>Apple Silicon &amp; Intel</p>
-        <div class="btn-stack">
-          <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-arm64.dmg" target="_blank" rel="noopener">APPLE SILICON .DMG</a>
-          <a class="os-btn alt" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-x64.dmg" target="_blank" rel="noopener">INTEL .DMG</a>
+        <div class="dl-row">
+          <div class="dl-plat">Windows 10 / 11 (x64 NSIS Installer)</div>
+          <div class="dl-file">LYRICX-Setup-1.3.0.exe</div>
+          <div class="dl-size">153 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-Setup-1.3.0.exe" class="btn btn-primary btn-sm">DOWNLOAD .EXE ↓</a>
         </div>
-        <span class="app-file">Universal macOS · ad-hoc signed</span>
-      </div>
-
-      <div class="app-card reveal" data-tilt data-os="linux">
-        <div class="app-card-top"><img src="assets/os/linux.svg" alt="Official Tux Linux logo"><span class="app-badge">v1.1.0</span></div>
-        <h3>LINUX</h3>
-        <p>AppImage &amp; Debian package</p>
-        <div class="btn-stack">
-          <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-linux-x86_64.AppImage" target="_blank" rel="noopener">DOWNLOAD .APPIMAGE</a>
-          <a class="os-btn alt" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-linux-amd64.deb" target="_blank" rel="noopener">DOWNLOAD .DEB</a>
+        <div class="dl-row">
+          <div class="dl-plat">macOS Apple Silicon (M1–M4)</div>
+          <div class="dl-file">LYRICX-1.3.0-arm64.dmg</div>
+          <div class="dl-size">175 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-arm64.dmg" class="btn btn-sm">DOWNLOAD ARM64 ↓</a>
         </div>
-        <span class="app-file">x86_64 · AppImage &amp; deb</span>
-      </div>
-
-      <div class="app-card android reveal" data-tilt data-os="android">
-        <div class="app-card-top"><img src="assets/os/android.svg" alt="Official Android logo"><span class="app-badge">v1.1.0</span></div>
-        <h3>ANDROID</h3>
-        <p>Android 8.0+ · Rebuilt &amp; fixed</p>
-        <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-android.apk" target="_blank" rel="noopener">DOWNLOAD .APK</a>
-        <span class="app-file">HTTPS bridge + live synced lyrics</span>
-      </div>
-    </div>
-
-    <div class="app-note reveal">
-      <span>● ALL BUILDS · VERSION 1.1.0</span>
-      <a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">BROWSE EVERY RELEASE ON GITHUB ↗</a>
-    </div>
-  </section>
-
-  <!-- VISUALIZER EDITION (DESKTOP ONLY) -->
-  <section class="section" id="visualizer">
-    <div class="section-head reveal">
-      <p class="eyebrow">Second Build · Desktop Spotify Visualizer</p>
-      <h2>LYRICX <span class="accent-gold">VISUALIZER EDITION</span></h2>
-      <p>Follows Spotify playing in the background (Windows SMTC, macOS AppleScript, Linux MPRIS), finds synced LRCLIB lyrics, and renders all 19 visualizer styles including the new Retro CRT monitor.</p>
-    </div>
-
-    <div class="app-grid vis-grid">
-      <div class="app-card reveal" data-tilt>
-        <div class="app-card-top"><img src="assets/os/windows.svg" alt="Official Windows logo"><span class="app-badge">VIS 1.1.0</span></div>
-        <h3>WINDOWS</h3>
-        <p>Windows 10 / 11 · 64-bit</p>
-        <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0-visualizer/LYRICX-VIS-Setup-1.1.0.exe" target="_blank" rel="noopener">DOWNLOAD .EXE</a>
-        <span class="app-file">Visualizer edition · NSIS installer</span>
-      </div>
-
-      <div class="app-card reveal" data-tilt>
-        <div class="app-card-top"><img src="assets/os/apple.svg" alt="Official Apple logo"><span class="app-badge">VIS 1.1.0</span></div>
-        <h3>macOS</h3>
-        <p>Apple Silicon &amp; Intel</p>
-        <div class="btn-stack">
-          <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0-visualizer/LYRICX-VIS-1.1.0-arm64.dmg" target="_blank" rel="noopener">APPLE SILICON .DMG</a>
-          <a class="os-btn alt" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0-visualizer/LYRICX-VIS-1.1.0-x64.dmg" target="_blank" rel="noopener">INTEL .DMG</a>
+        <div class="dl-row">
+          <div class="dl-plat">macOS Intel (x64)</div>
+          <div class="dl-file">LYRICX-1.3.0-x64.dmg</div>
+          <div class="dl-size">179 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-x64.dmg" class="btn btn-sm">DOWNLOAD X64 ↓</a>
         </div>
-        <span class="app-file">Visualizer edition · ad-hoc signed</span>
-      </div>
-
-      <div class="app-card reveal" data-tilt>
-        <div class="app-card-top"><img src="assets/os/linux.svg" alt="Official Tux Linux logo"><span class="app-badge">VIS 1.1.0</span></div>
-        <h3>LINUX</h3>
-        <p>AppImage &amp; Debian package</p>
-        <div class="btn-stack">
-          <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0-visualizer/LYRICX-VIS-1.1.0-linux-x86_64.AppImage" target="_blank" rel="noopener">DOWNLOAD .APPIMAGE</a>
-          <a class="os-btn alt" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0-visualizer/LYRICX-VIS-1.1.0-linux-amd64.deb" target="_blank" rel="noopener">DOWNLOAD .DEB</a>
+        <div class="dl-row">
+          <div class="dl-plat">Linux Universal (AppImage)</div>
+          <div class="dl-file">LYRICX-1.3.0-linux-x86_64.AppImage</div>
+          <div class="dl-size">196 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-linux-x86_64.AppImage" class="btn btn-sm">DOWNLOAD APPIMAGE ↓</a>
         </div>
-        <span class="app-file">Visualizer edition · x86_64</span>
-      </div>
-    </div>
-
-    <div class="info-strip reveal">
-      <p><span class="prompt">&gt;</span> PLAY SPOTIFY IN THE BACKGROUND — DETECTED AUTOMATICALLY VIA WINDOWS SMTC / APPLESCRIPT / MPRIS.</p>
-      <p><span class="prompt">&gt;</span> ALL 19 LYRIC VISUALIZER STYLES (INC. RETRO CRT) &amp; 6 ANIMATED BACKGROUNDS INCLUDED.</p>
-    </div>
-  </section>
-
-  <!-- OFFICIAL OS PORTALS -->
-  <section class="section" id="systems">
-    <div class="section-head reveal">
-      <p class="eyebrow">Official Operating Systems</p>
-      <h2>CHOOSE YOUR <span class="accent-gold">DIMENSION.</span></h2>
-      <p>Every button below links directly to the authentic official operating-system download page.</p>
-    </div>
-
-    <div class="os-grid reveal">
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/windows.svg" alt="Windows"></div><h3>WINDOWS</h3><p>Windows 11</p><a class="dim-btn" href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener">WINDOWS PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/linux.svg" alt="Linux"></div><h3>LINUX</h3><p>Linux Kernel</p><a class="dim-btn" href="https://www.linux.org/pages/download/" target="_blank" rel="noopener">LINUX PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/ubuntu.svg" alt="Ubuntu"></div><h3>UBUNTU</h3><p>Ubuntu Desktop</p><a class="dim-btn" href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">UBUNTU PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/apple.svg" alt="macOS"></div><h3>macOS</h3><p>macOS</p><a class="dim-btn" href="https://www.apple.com/macos/" target="_blank" rel="noopener">macOS PORTAL ▶</a></div>
-    </div>
-  </section>
-
-  <!-- ANDROID SETUP -->
-  <section class="section" id="android">
-    <div class="android-panel reveal" data-tilt data-tilt-strength="3">
-      <div class="android-copy">
-        <p class="eyebrow">Android Setup · YouTube Music</p>
-        <h2>LYRICX ON <span class="accent-gold">ANDROID.</span></h2>
-        <p class="about-text">A dedicated phone app, not a wrapped desktop window. It finds tracks on YouTube Music through a native HTTPS bridge, plays through the YouTube player with automatic fallback, shows live synced lyrics from LRCLIB, and supports EN / ML / ID / VI.</p>
-        <ol class="steps">
-          <li><span>01</span><div><strong>DOWNLOAD THE APK</strong><p>Tap the Android download button above and grab the v1.1.0 APK.</p></div></li>
-          <li><span>02</span><div><strong>ALLOW THE INSTALL</strong><p>When Android asks, allow installs from your browser or file manager.</p></div></li>
-          <li><span>03</span><div><strong>OPEN AND PLAY</strong><p>Launch LYRICX, find a track on YouTube Music and follow live lyrics.</p></div></li>
-        </ol>
-        <div class="note-warning">
-          <strong>HEADS UP:</strong> the APK is debug-signed, so Android may show “unsafe app blocked”. Tap <em>More details → Install anyway</em>. Android 8.0+ required.
+        <div class="dl-row">
+          <div class="dl-plat">Linux Ubuntu / Debian (.deb)</div>
+          <div class="dl-file">LYRICX-1.3.0-linux-amd64.deb</div>
+          <div class="dl-size">151 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-linux-amd64.deb" class="btn btn-sm">DOWNLOAD .DEB ↓</a>
         </div>
-        <a class="btn-hairline primary" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-android.apk" target="_blank" rel="noopener">DOWNLOAD ANDROID APK ▶</a>
-      </div>
-      <div class="phone-frame" aria-hidden="true">
-        <div class="phone-notch"></div>
-        <p class="phone-brand">LYRICX</p>
-        <div class="phone-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="phone-track">BLINDING LIGHTS</p>
-        <p class="phone-artist">The Weeknd</p>
-        <span class="phone-chip">EN · ML · ID · VI</span>
-        <span class="phone-note">YOUTUBE MUSIC</span>
-      </div>
+      </article>
+
+      <article class="dl-edition-block reveal" id="visualizer">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px;">
+          <div>
+            <span class="card-tag">COMPANION DESKTOP // v1.3.0-visualizer</span>
+            <h2 style="margin:0;font-family:var(--display);font-size:1.75rem;text-transform:uppercase;">LYRICX Visualizer (Spotify / SMTC / MPRIS)</h2>
+            <p style="margin:6px 0 0;color:var(--muted);">Zero-login visualizer companion reading active desktop media sessions across all 20 GPU stages.</p>
+          </div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener" class="btn btn-sm">VISUALIZER NOTES ↗</a>
+        </div>
+
+        <div class="dl-row">
+          <div class="dl-plat">Windows 10 / 11 (SMTC Native Hook)</div>
+          <div class="dl-file">LYRICX-VIS-Setup-1.3.0.exe</div>
+          <div class="dl-size">107 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-Setup-1.3.0.exe" class="btn btn-emerald btn-sm">DOWNLOAD .EXE ↓</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-plat">macOS Apple Silicon (AppleScript Sync)</div>
+          <div class="dl-file">LYRICX-VIS-1.3.0-arm64.dmg</div>
+          <div class="dl-size">124 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-arm64.dmg" class="btn btn-sm">DOWNLOAD ARM64 ↓</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-plat">macOS Intel (AppleScript Sync)</div>
+          <div class="dl-file">LYRICX-VIS-1.3.0-x64.dmg</div>
+          <div class="dl-size">128 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-x64.dmg" class="btn btn-sm">DOWNLOAD X64 ↓</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-plat">Linux Universal AppImage (MPRIS D-Bus)</div>
+          <div class="dl-file">LYRICX-VIS-1.3.0-linux-x86_64.AppImage</div>
+          <div class="dl-size">132 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-linux-x86_64.AppImage" class="btn btn-sm">DOWNLOAD APPIMAGE ↓</a>
+        </div>
+        <div class="dl-row">
+          <div class="dl-plat">Linux Ubuntu / Debian (.deb)</div>
+          <div class="dl-file">LYRICX-VIS-1.3.0-linux-amd64.deb</div>
+          <div class="dl-size">105 MB</div>
+          <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-linux-amd64.deb" class="btn btn-sm">DOWNLOAD .DEB ↓</a>
+        </div>
+      </article>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2></div>
+    <div>
+      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX // CRT</span></div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="chroma-text">THE MUSIC DOESN'T.”</span></h2>
+    </div>
     <div class="footer-grid">
-      <div><h4>NAVIGATION</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="about.html">ABOUT</a><a href="download.html">DOWNLOAD</a></div>
-      <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
+      <div><h4>BROADCAST DECKS</h4><a href="index.html">HOME // WORKSTATION</a><a href="music.html">TAPE DECK // STUDIO</a><a href="about.html">20 ENGINES CATALOG</a><a href="download.html">DOWNLOAD v1.3.0</a></div>
+      <div><h4>GITHUB &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">RELEASE v1.3.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">RELEASE v1.3.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span><span>DEVELOPED BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> LYRICX — OPEN SOURCE AUDIO ENGINE</span>
+    <span>DEVELOPED BY AARON · v1.3.0</span>
+    <button type="button" class="back-top" id="backTop">▲ TOP</button>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=17"></script>
-<script src="scene3d.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="cursor.js?v=21"></script>
+<script src="retroMotion.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
